@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse certified pre-owned phones, laptops, smartwatches, and audio at Fone House in Sasaram.">
+    <title>Device Catalog | FONE HOUSE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Montserrat', 'sans-serif'] },
+                    colors: {
+                        obsidian: '#0D0D0D', charcoal: '#141414', carddark: '#1C1C1C',
+                        gold: { light: '#F9E076', DEFAULT: '#D4AF37', bright: '#F3C623', dark: '#9E7B1C' }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .gold-gradient-text { background: linear-gradient(135deg, #F9E076, #F3C623 45%, #D4AF37 75%, #AA8215); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-gradient-bg { background: linear-gradient(135deg, #F3C623, #D4AF37 60%, #B58F1E); }
+        .gold-border-glow { border: 1px solid rgba(212,175,55,.35); box-shadow: 0 0 25px rgba(212,175,55,.08); }
+        .gold-border-glow:hover { border-color: rgba(243,198,35,.8); box-shadow: 0 10px 35px rgba(212,175,55,.18); }
+    </style>
+</head>
+<body class="min-h-screen bg-[#111111] text-gray-100 font-sans antialiased">
+    <div class="bg-[#1A1A1A] border-b border-gold/30 text-gold-bright text-xs py-2 px-4 text-center font-semibold uppercase tracking-wide">
+        Certified pre-owned devices • Exchange and easy EMI available
+    </div>
+    <header class="sticky top-0 z-40 bg-[#111111]/95 backdrop-blur-md border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <a href="index.html" class="font-heading font-black text-xl sm:text-2xl tracking-wider text-white">FONE <span class="gold-gradient-text">HOUSE</span><span class="block text-[10px] text-gold/90 font-semibold tracking-[.2em] uppercase">Mobile & Laptop Shop</span></a>
+            <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="index.html" class="text-gray-300 hover:text-gold-bright">Home</a>
+                <a href="catalog.html" aria-current="page" class="text-gold-bright">Catalog</a>
+                <a href="exchange.html" class="text-gray-300 hover:text-gold-bright">Exchange</a>
+                <a href="contact.html" class="text-gray-300 hover:text-gold-bright">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-gold-bright font-bold text-xs tracking-[.2em] uppercase">Live Store Inventory</span>
+                        <h1 class="font-heading font-black text-3xl sm:text-4xl text-white mt-1">CERTIFIED <span class="gold-gradient-text">DEVICE CATALOG</span></h1>
+                        <p class="text-gray-400 mt-2 max-w-xl">Browse our featured phones, laptops, and accessories. Message us to confirm current availability.</p>
+                    </div>
+                    <label class="relative w-full md:w-72">
+                        <span class="sr-only">Search devices</span>
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 text-sm"></i>
+                        <input type="search" id="catalogSearch" oninput="renderProducts()" placeholder="Search iPhone, MacBook, S24..." class="w-full bg-carddark border border-gold/30 focus:border-gold-bright rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none">
+                    </label>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5 mb-8" aria-label="Filter devices">
+                    <button type="button" onclick="setCategoryFilter('all', this)" aria-pressed="true" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold gold-gradient-bg text-black">All Devices</button>
+                    <button type="button" onclick="setCategoryFilter('iphones', this)" aria-pressed="false" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-carddark text-gray-300 border border-gold/25"><i class="fa-brands fa-apple mr-1"></i> iPhones</button>
+                    <button type="button" onclick="setCategoryFilter('android', this)" aria-pressed="false" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-carddark text-gray-300 border border-gold/25"><i class="fa-brands fa-android mr-1"></i> Android</button>
+                    <button type="button" onclick="setCategoryFilter('laptops', this)" aria-pressed="false" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-carddark text-gray-300 border border-gold/25"><i class="fa-solid fa-laptop mr-1"></i> Laptops</button>
+                    <button type="button" onclick="setCategoryFilter('accessories', this)" aria-pressed="false" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-carddark text-gray-300 border border-gold/25"><i class="fa-solid fa-headphones mr-1"></i> Accessories</button>
+                </div>
+
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" aria-live="polite"></div>
+                <div id="noProductsMessage" class="hidden text-center py-14 bg-carddark rounded-2xl border border-gold/20">
+                    <i class="fa-solid fa-box-open text-4xl text-gold/60 mb-3"></i>
+                    <h2 class="font-heading font-bold text-lg text-white">No matching devices found</h2>
+                    <p class="text-gray-400 text-sm mt-1">Try another search or ask us about other available stock.</p>
+                    <button type="button" onclick="resetCatalogFilters()" class="mt-4 px-5 py-2 rounded-xl gold-gradient-bg text-black font-bold text-xs">Show All Stock</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0B0B0B] border-t border-gold/25 py-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <span class="font-heading font-black text-lg text-white">FONE <span class="gold-gradient-text">HOUSE</span> <span class="text-xs text-gray-400 font-sans font-normal">• Sasaram, Bihar</span></span>
+            <div class="flex gap-5 text-sm"><a href="exchange.html" class="text-gray-400 hover:text-gold-bright">Exchange</a><a href="contact.html" class="text-gray-400 hover:text-gold-bright">Contact</a></div>
+        </div>
+    </footer>
+
+    <script>
+        const STORE_WHATSAPP = "917004923551";
+        const catalogProducts = [
+            { id: 1, name: "Apple iPhone 15 Pro", category: "iphones", specs: "256GB • Natural Titanium • 94% Battery", price: "₹74,999", mrp: "₹1,34,900", badge: "Mint Condition", warranty: "6 Months Store Warranty", icon: "fa-brands fa-apple", color: "from-amber-500/20 to-yellow-600/5", description: "Natural Titanium, original box, USB-C cable, and verified display." },
+            { id: 2, name: "Apple iPhone 14", category: "iphones", specs: "128GB • Midnight Black • 91% Battery", price: "₹38,499", mrp: "₹69,900", badge: "Certified Pre-Owned", warranty: "3 Months Store Warranty", icon: "fa-brands fa-apple", color: "from-slate-500/20 to-zinc-800/10", description: "Indian unit with bill and box. True Tone, Face ID, and cameras tested." },
+            { id: 3, name: "Samsung Galaxy S24 Ultra 5G", category: "android", specs: "12GB RAM / 256GB • Titanium Gray", price: "₹72,500", mrp: "₹1,29,999", badge: "Mint Condition", warranty: "6 Months Warranty", icon: "fa-brands fa-android", color: "from-yellow-500/20 to-amber-700/10", description: "Snapdragon 8 Gen 3, built-in S-Pen, and 200MP camera." },
+            { id: 4, name: "OnePlus 12 5G", category: "android", specs: "16GB RAM / 512GB • Flowy Emerald", price: "₹42,999", mrp: "₹69,999", badge: "Warranty Included", warranty: "4 Months Store Warranty", icon: "fa-brands fa-android", color: "from-emerald-500/20 to-teal-900/10", description: "Original 100W charger and box with 120Hz display." },
+            { id: 5, name: "Apple MacBook Air M2", category: "laptops", specs: "8GB Unified / 256GB SSD • Midnight", price: "₹61,999", mrp: "₹99,900", badge: "Mint Condition", warranty: "6 Months Store Warranty", icon: "fa-solid fa-laptop", color: "from-amber-400/20 to-stone-900/10", description: "13.6-inch Liquid Retina display with MagSafe charger." },
+            { id: 6, name: "Dell Latitude 7420 Business", category: "laptops", specs: "Core i7 11th Gen • 16GB RAM / 512GB NVMe", price: "₹31,500", mrp: "₹1,15,000", badge: "Certified Pre-Owned", warranty: "3 Months Store Warranty", icon: "fa-solid fa-laptop-code", color: "from-blue-500/20 to-slate-900/10", description: "Business ultrabook with backlit keyboard and Windows 11 Pro." },
+            { id: 7, name: "Apple Watch Ultra (49mm)", category: "accessories", specs: "GPS + Cellular • Titanium Case • Alpine Loop", price: "₹39,999", mrp: "₹89,900", badge: "Mint Condition", warranty: "3 Months Warranty", icon: "fa-solid fa-clock", color: "from-orange-500/20 to-amber-900/10", description: "Titanium case, sapphire crystal, and magnetic fast charger." },
+            { id: 8, name: "Apple AirPods Pro (2nd Gen)", category: "accessories", specs: "MagSafe USB-C Case • Active Noise Cancellation", price: "₹12,999", mrp: "₹24,900", badge: "Certified Pre-Owned", warranty: "2 Months Warranty", icon: "fa-solid fa-headphones", color: "from-yellow-500/20 to-neutral-900/10", description: "Serial-verified AirPods Pro 2 with fresh ear tips and sanitized case." }
+        ];
+        let activeCategory = "all";
+
+        function renderProducts() {
+            const query = document.getElementById("catalogSearch").value.trim().toLowerCase();
+            const products = catalogProducts.filter(product => {
+                const matchesCategory = activeCategory === "all" || product.category === activeCategory;
+                const searchable = `${product.name} ${product.specs} ${product.badge}`.toLowerCase();
+                return matchesCategory && searchable.includes(query);
+            });
+            const grid = document.getElementById("productGrid");
+            document.getElementById("noProductsMessage").classList.toggle("hidden", products.length > 0);
+            grid.innerHTML = products.map(product => `
+                <article class="bg-carddark rounded-2xl gold-border-glow overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 bg-gradient-to-br ${product.color} bg-[#181818] border-b border-gold/20 flex items-center justify-center">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/80 border border-gold/40 text-gold-bright text-[10px] font-bold uppercase">${product.badge}</span>
+                            <div class="w-20 h-20 rounded-2xl bg-[#111111]/90 border border-gold/40 flex items-center justify-center text-4xl text-gold-bright"><i class="${product.icon}" aria-hidden="true"></i></div>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-[11px] text-emerald-400 font-semibold mb-1"><i class="fa-solid fa-shield-halved mr-1"></i>${product.warranty}</p>
+                            <h2 class="font-heading font-bold text-lg text-white">${product.name}</h2>
+                            <p class="text-xs text-gray-400 mt-1.5">${product.specs}</p>
+                            <div class="mt-4 flex items-baseline gap-2.5"><span class="font-heading font-black text-2xl gold-gradient-text">${product.price}</span><span class="text-xs text-gray-500 line-through">${product.mrp}</span></div>
+                            <details class="mt-3 text-sm text-gray-300">
+                                <summary class="cursor-pointer text-gold-bright font-semibold">Device details</summary>
+                                <p class="mt-2 leading-relaxed">${product.description}</p>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <a href="https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(`Hello FONE HOUSE! I'm interested in ${product.name} (${product.specs}) listed at ${product.price}. Is it available?`)}" target="_blank" rel="noopener noreferrer" class="gold-gradient-bg text-black text-sm font-extrabold rounded-xl py-3 flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp"></i> Ask about this device</a>
+                    </div>
+                </article>`).join("");
+        }
+
+        function setCategoryFilter(category, button) {
+            activeCategory = category;
+            document.querySelectorAll(".filter-btn").forEach(item => {
+                const active = item === button;
+                item.setAttribute("aria-pressed", String(active));
+                item.classList.toggle("gold-gradient-bg", active);
+                item.classList.toggle("text-black", active);
+                item.classList.toggle("bg-carddark", !active);
+                item.classList.toggle("text-gray-300", !active);
+                item.classList.toggle("border", !active);
+                item.classList.toggle("border-gold/25", !active);
+            });
+            renderProducts();
+        }
+
+        function resetCatalogFilters() {
+            document.getElementById("catalogSearch").value = "";
+            setCategoryFilter("all", document.querySelector('.filter-btn[onclick*="all"]'));
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>

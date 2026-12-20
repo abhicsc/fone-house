@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estimate the exchange value of your iPhone, Android phone, or laptop at Fone House.">
+    <title>Exchange Estimator | FONE HOUSE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Montserrat', 'sans-serif'] },
+                    colors: {
+                        obsidian: '#0D0D0D', charcoal: '#141414', carddark: '#1C1C1C',
+                        gold: { light: '#F9E076', DEFAULT: '#D4AF37', bright: '#F3C623', dark: '#9E7B1C' }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .gold-gradient-text { background: linear-gradient(135deg, #F9E076, #F3C623 45%, #D4AF37 75%, #AA8215); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-gradient-bg { background: linear-gradient(135deg, #F3C623, #D4AF37 60%, #B58F1E); }
+        .gold-border-glow { border: 1px solid rgba(212,175,55,.35); box-shadow: 0 0 25px rgba(212,175,55,.08); }
+    </style>
+</head>
+<body class="min-h-screen bg-[#111111] text-gray-100 font-sans antialiased flex flex-col">
+    <div class="bg-[#1A1A1A] border-b border-gold/30 text-gold-bright text-xs py-2 px-4 text-center font-semibold uppercase tracking-wide">
+        Certified pre-owned devices • Exchange and easy EMI available
+    </div>
+    <header class="sticky top-0 z-40 bg-[#111111]/95 backdrop-blur-md border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <a href="index.html" class="font-heading font-black text-xl sm:text-2xl tracking-wider text-white">FONE <span class="gold-gradient-text">HOUSE</span><span class="block text-[10px] text-gold/90 font-semibold tracking-[.2em] uppercase">Mobile & Laptop Shop</span></a>
+            <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="index.html" class="text-gray-300 hover:text-gold-bright">Home</a>
+                <a href="catalog.html" class="text-gray-300 hover:text-gold-bright">Catalog</a>
+                <a href="exchange.html" aria-current="page" class="text-gold-bright">Exchange</a>
+                <a href="contact.html" class="text-gray-300 hover:text-gold-bright">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold-bright text-xs font-bold uppercase tracking-widest mb-3">Instant Upgrade Calculator</span>
+                <h1 class="font-heading font-black text-3xl sm:text-4xl text-white">DEVICE <span class="gold-gradient-text">EXCHANGE ESTIMATOR</span></h1>
+                <p class="text-gray-400 mt-2">Select your device and condition for an indicative trade-in estimate.</p>
+            </div>
+            <div class="bg-carddark rounded-3xl border border-gold/40 p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <fieldset>
+                            <legend class="block text-xs font-bold uppercase tracking-wider text-gold-bright mb-2">1. Select Device Category</legend>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="selectExchangeType('iphone', this)" aria-pressed="true" class="ex-type-btn py-3 px-2 rounded-xl border border-gold-bright bg-gold/20 text-white font-bold text-xs sm:text-sm"><i class="fa-brands fa-apple mr-1"></i> iPhone</button>
+                                <button type="button" onclick="selectExchangeType('android', this)" aria-pressed="false" class="ex-type-btn py-3 px-2 rounded-xl border border-gold/25 bg-[#141414] text-gray-300 font-bold text-xs sm:text-sm"><i class="fa-brands fa-android mr-1"></i> Android</button>
+                                <button type="button" onclick="selectExchangeType('laptop', this)" aria-pressed="false" class="ex-type-btn py-3 px-2 rounded-xl border border-gold/25 bg-[#141414] text-gray-300 font-bold text-xs sm:text-sm"><i class="fa-solid fa-laptop mr-1"></i> Laptop</button>
+                            </div>
+                        </fieldset>
+                        <div>
+                            <label for="exchangeModelSelect" class="block text-xs font-bold uppercase tracking-wider text-gold-bright mb-2">2. Select Brand & Model</label>
+                            <select id="exchangeModelSelect" onchange="calculateExchangeValue()" class="w-full bg-[#141414] border border-gold/35 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-bright"></select>
+                        </div>
+                        <fieldset>
+                            <legend class="block text-xs font-bold uppercase tracking-wider text-gold-bright mb-2">3. Device Condition</legend>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer"><input type="radio" name="exCondition" value="1" checked onchange="calculateExchangeValue()" class="peer sr-only"><span class="block p-3 rounded-xl border border-gold/25 bg-[#141414] peer-checked:border-gold-bright peer-checked:bg-gold/15"><strong class="block text-sm">Flawless</strong><span class="text-[11px] text-gray-400">Like new, zero dents</span></span></label>
+                                <label class="cursor-pointer"><input type="radio" name="exCondition" value="0.85" onchange="calculateExchangeValue()" class="peer sr-only"><span class="block p-3 rounded-xl border border-gold/25 bg-[#141414] peer-checked:border-gold-bright peer-checked:bg-gold/15"><strong class="block text-sm">Good</strong><span class="text-[11px] text-gray-400">Light normal usage</span></span></label>
+                                <label class="cursor-pointer"><input type="radio" name="exCondition" value="0.68" onchange="calculateExchangeValue()" class="peer sr-only"><span class="block p-3 rounded-xl border border-gold/25 bg-[#141414] peer-checked:border-gold-bright peer-checked:bg-gold/15"><strong class="block text-sm">Minor Scratches</strong><span class="text-[11px] text-gray-400">Visible wear, fully working</span></span></label>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend class="block text-xs font-bold uppercase tracking-wider text-gold-bright mb-2">4. Accessories & Proof of Purchase</legend>
+                            <div class="flex flex-wrap gap-3">
+                                <label class="inline-flex items-center gap-2 bg-[#141414] px-4 py-3 rounded-xl border border-gold/25"><input type="checkbox" id="hasBox" checked onchange="calculateExchangeValue()" class="accent-[#D4AF37]"><span class="text-sm">Original Box & Charger (+₹1,200)</span></label>
+                                <label class="inline-flex items-center gap-2 bg-[#141414] px-4 py-3 rounded-xl border border-gold/25"><input type="checkbox" id="hasBill" checked onchange="calculateExchangeValue()" class="accent-[#D4AF37]"><span class="text-sm">Valid GST Bill (+₹1,500)</span></label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <aside class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#231E10] via-[#171717] to-[#111111] border-2 border-gold/60 p-6 sm:p-8 text-center shadow-xl">
+                        <div class="w-14 h-14 mx-auto rounded-2xl gold-gradient-bg text-black flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-arrows-rotate"></i></div>
+                        <p class="text-xs uppercase tracking-widest text-gold-light font-bold">Estimated Exchange Value</p>
+                        <div id="estimatedPriceDisplay" aria-live="polite" class="font-heading font-black text-4xl sm:text-5xl gold-gradient-text my-3">₹34,700</div>
+                        <p id="selectedSummaryText" class="text-xs text-gray-300 mb-6"></p>
+                        <button type="button" onclick="claimExchangeQuote()" class="w-full gold-gradient-bg text-black font-heading font-extrabold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> Claim This Quote</button>
+                        <p class="text-[11px] text-gray-400 mt-3">Estimate only; final value is confirmed after an in-store inspection.</p>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#0B0B0B] border-t border-gold/25 py-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <span class="font-heading font-black text-lg text-white">FONE <span class="gold-gradient-text">HOUSE</span> <span class="text-xs text-gray-400 font-sans font-normal">• Sasaram, Bihar</span></span>
+            <div class="flex gap-5 text-sm"><a href="catalog.html" class="text-gray-400 hover:text-gold-bright">Catalog</a><a href="contact.html" class="text-gray-400 hover:text-gold-bright">Contact</a></div>
+        </div>
+    </footer>
+
+    <script>
+        const STORE_WHATSAPP = "917004923551";
+        const exchangeDatabase = {
+            iphone: [
+                { name: "Apple iPhone 15 Pro Max (256GB)", base: 68000 },
+                { name: "Apple iPhone 15 Pro (128GB)", base: 56000 },
+                { name: "Apple iPhone 15 (128GB)", base: 39000 },
+                { name: "Apple iPhone 14 Pro (128GB)", base: 43000 },
+                { name: "Apple iPhone 14 (128GB)", base: 27000 },
+                { name: "Apple iPhone 13 (128GB)", base: 21500 },
+                { name: "Apple iPhone 12 (128GB)", base: 14500 }
+            ],
+            android: [
+                { name: "Samsung Galaxy S24 Ultra (256GB)", base: 55000 },
+                { name: "Samsung Galaxy S23 Ultra (256GB)", base: 41000 },
+                { name: "Samsung Galaxy S23 5G (128GB)", base: 24500 },
+                { name: "OnePlus 12 5G (256GB)", base: 31000 },
+                { name: "OnePlus 11R 5G (128GB)", base: 17500 },
+                { name: "Google Pixel 8 (128GB)", base: 26000 },
+                { name: "Vivo X100 / Oppo Reno Series", base: 22000 }
+            ],
+            laptop: [
+                { name: "Apple MacBook Air M2 (8GB/256GB)", base: 45000 },
+                { name: "Apple MacBook Air M1 (8GB/256GB)", base: 31000 },
+                { name: "Apple MacBook Pro M1/M2 (16GB/512GB)", base: 54000 },
+                { name: "Dell Latitude / XPS Core i7 (16GB)", base: 23000 },
+                { name: "HP EliteBook / Pavilion Core i5 11th+ Gen", base: 18500 },
+                { name: "ASUS ROG / Lenovo Legion RTX Gaming", base: 34000 }
+            ]
+        };
+        let currentExchangeCategory = "iphone";
+
+        function selectExchangeType(type, button) {
+            currentExchangeCategory = type;
+            document.querySelectorAll(".ex-type-btn").forEach(item => {
+                const active = item === button;
+                item.setAttribute("aria-pressed", String(active));
+                item.classList.toggle("border-gold-bright", active);
+                item.classList.toggle("bg-gold/20", active);
+                item.classList.toggle("text-white", active);
+                item.classList.toggle("border-gold/25", !active);
+                item.classList.toggle("bg-[#141414]", !active);
+                item.classList.toggle("text-gray-300", !active);
+            });
+            populateExchangeModels();
+        }
+
+        function populateExchangeModels() {
+            const select = document.getElementById("exchangeModelSelect");
+            select.innerHTML = exchangeDatabase[currentExchangeCategory].map((model, index) => `<option value="${index}">${model.name}</option>`).join("");
+            calculateExchangeValue();
+        }
+
+        function calculateExchangeValue() {
+            const model = exchangeDatabase[currentExchangeCategory][document.getElementById("exchangeModelSelect").value];
+            const multiplier = Number(document.querySelector('input[name="exCondition"]:checked').value);
+            const hasBox = document.getElementById("hasBox").checked;
+            const hasBill = document.getElementById("hasBill").checked;
+            let value = Math.round(model.base * multiplier / 100) * 100;
+            if (hasBox) value += 1200;
+            if (hasBill) value += 1500;
+            document.getElementById("estimatedPriceDisplay").textContent = `₹${value.toLocaleString("en-IN")}`;
+            const condition = multiplier === 1 ? "Flawless" : multiplier === 0.85 ? "Good" : "Minor Scratches";
+            const extras = [hasBox ? "Box" : null, hasBill ? "GST Bill" : null].filter(Boolean).join(" & ") || "Device Only";
+            document.getElementById("selectedSummaryText").textContent = `${model.name} • ${condition} • ${extras}`;
+        }
+
+        function claimExchangeQuote() {
+            const text = `Hello FONE HOUSE! I checked my device exchange value:\n\nDevice: ${document.getElementById("selectedSummaryText").textContent}\nEstimated quote: ${document.getElementById("estimatedPriceDisplay").textContent}\n\nI'd like to book an exchange inspection.`;
+            window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        }
+
+        populateExchangeModels();
+    </script>
+</body>
+</html>
