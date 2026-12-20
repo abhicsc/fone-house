@@ -196,7 +196,7 @@ function Footer() {
           <Link to="/exchange" className="hover:text-gold-bright">Exchange</Link>
           <Link to="/contact" className="hover:text-gold-bright">Contact</Link>
         </nav>
-        <p className="text-xs text-gray-500">© {new Date().getFullYear()} FONE HOUSE. All Rights Reserved.</p>
+        <p className="text-xs text-gray-500">© {new Date().getFullYear()} FONE HOUSE. Made by Abhijeet.</p>
       </div>
     </footer>
   );
@@ -222,10 +222,18 @@ function HomePage() {
   return (
     <main>
       <section className="relative luxury-pattern pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-gold/20 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=1800&q=85"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-45 lg:left-auto lg:w-[58%] lg:opacity-90"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/90 via-[#111111]/70 to-[#111111]/45 lg:bg-gradient-to-r lg:from-[#111111]/95 lg:via-[#111111]/60 lg:to-[#111111]/15"></div>
         <div className="absolute -top-24 -left-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="rounded-3xl border-2 border-gold/40 bg-gradient-to-b from-[#181818]/95 to-[#101010]/95 p-6 sm:p-10 lg:p-12 shadow-2xl">
+          <div className="rounded-3xl border-2 border-gold/40 bg-gradient-to-b from-[#181818]/55 to-[#101010]/65 p-6 sm:p-10 lg:p-12 shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 text-center lg:text-left">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold-bright text-xs font-bold tracking-widest uppercase mb-5">
@@ -245,7 +253,7 @@ function HomePage() {
               </div>
               <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {categories.map(category => (
-                  <Link key={category.filter} to={`/catalog?category=${category.filter}`} className="bg-carddark p-5 rounded-2xl gold-border-glow transition-all group">
+                  <Link key={category.filter} to={`/catalog?category=${category.filter}`} className="bg-[#1C1C1C]/75 backdrop-blur-sm p-5 rounded-2xl gold-border-glow transition-all group">
                     <div className="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold-bright text-2xl mb-4 group-hover:scale-110 transition-transform"><i className={category.icon} aria-hidden="true"></i></div>
                     <h2 className="font-heading font-bold text-white">{category.title}</h2>
                     <p className="text-xs text-gray-400 mt-1">{category.copy}</p>
